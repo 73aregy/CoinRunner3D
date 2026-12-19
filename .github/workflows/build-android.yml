@@ -57,14 +57,14 @@ jobs:
             --architectures armv7-android,arm64-android \
             --variant debug \
             --bundle-format apk \
-            --bundle-output build/android \
+            --bundle-output /tmp/coinrunner3d-android \
             resolve distclean build bundle
-          find build/android -type f -name "*.apk" -print
-          test -n "$(find build/android -type f -name '*.apk' -print -quit)"
+          find /tmp/coinrunner3d-android -type f -name "*.apk" -print
+          test -n "$(find /tmp/coinrunner3d-android -type f -name '*.apk' -print -quit)"
       - name: Upload APK
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: CoinRunner3D-android-debug-apk-${{ github.sha }}
-          path: build/android/**/*.apk
+          path: /tmp/coinrunner3d-android/**/*.apk
           if-no-files-found: error
           retention-days: 14

@@ -1,7 +1,7 @@
 script: "/gui/hud.gui_script"
 fonts {
   name: "default"
-  font: "/builtins/fonts/system_font.font"
+  font: "/builtins/fonts/default.font"
 }
 nodes {
   position {
