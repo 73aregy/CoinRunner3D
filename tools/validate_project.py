@@ -298,8 +298,8 @@ def main():
         max_nodes = int(max_nodes_match.group(1))
         check(len(gui_ids) <= max_nodes <= 32,
               "hud.gui max_nodes must cover authored nodes without excess")
-    check("/builtins/fonts/system_font.font" in gui_text,
-          "HUD must use the built-in system font")
+    check("/builtins/fonts/default.font" in gui_text,
+          "HUD must use the supported built-in default font")
     check("clear_pause_touch" in gui_script,
           "HUD must clear stale pause-button touches")
     check('require "main.touch_guard"' in gui_script,
