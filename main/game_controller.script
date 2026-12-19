@@ -1,0 +1,774 @@
+-- CoinRunner3D gameplay controller.
+--
+-- Architecture:
+-- * Pure rules live in config / gesture_input / player_logic / spawn_logic / save_logic.
+-- * This script owns Defold objects, input, pooling, collision checks and HUD messages.
+-- * Coins and obstacles are pre-placed in main.collection and recycled.
+--   There is no runtime factory allocation during gameplay.
+
+local config = require "main.config"
+local gesture = require "main.gesture_input"
+local player_logic = require "main.player_logic"
+local spawn_logic = require "main.spawn_logic"
+local save_logic = require "main.save_logic"
+local touch_guard = require "main.touch_guard"
+
+local HASH_TOUCH = hash("touch")
+local HASH_TOUCH_MULTI = hash("touch_multi")
+local HASH_LEFT = hash("left")
+local HASH_RIGHT = hash("right")
+local HASH_UP = hash("up")
+local HASH_DOWN = hash("down")
+local HASH_JUMP = hash("jump")
+local HASH_PAUSE = hash("pause")
+local HASH_RESTART = hash("restart")
+local HASH_HUD_UPDATE = hash("hud_update")
+local HASH_TOGGLE_PAUSE = hash("toggle_pause")
+local HASH_CANCEL_TOUCH = hash("cancel_touch")
+
+local COLORS = {
+    track = vmath.vector4(0.13, 0.16, 0.22, 1),
+    ground = vmath.vector4(0.16, 0.48, 0.28, 1),
+    line = vmath.vector4(0.92, 0.95, 1.0, 1),
+    rail = vmath.vector4(1.0, 0.48, 0.12, 1),
+    stripe = vmath.vector4(0.32, 0.40, 0.52, 1),
+    post = vmath.vector4(0.95, 0.95, 0.95, 1),
+    bush = vmath.vector4(0.10, 0.62, 0.30, 1),
+    cloud = vmath.vector4(1.0, 1.0, 1.0, 0.92),
+    player_body = vmath.vector4(0.08, 0.42, 1.0, 1),
+    player_skin = vmath.vector4(1.0, 0.78, 0.58, 1),
+    player_cap = vmath.vector4(0.95, 0.16, 0.20, 1),
+    player_dark = vmath.vector4(0.08, 0.10, 0.16, 1),
+    coin = vmath.vector4(1.0, 0.76, 0.08, 1),
+    barrier = vmath.vector4(1.0, 0.42, 0.08, 1),
+    overhead = vmath.vector4(0.58, 0.22, 0.95, 1),
+    block = vmath.vector4(0.78, 0.10, 0.14, 1),
+}
+
+local OBSTACLE_VISUALS = {
+    barrier = {
+        scale = vmath.vector3(1.55, 1.0, 0.55), y = 0.50,
+        half_width = 0.775, half_depth = 0.275, color = COLORS.barrier,
+    },
+    overhead = {
+        scale = vmath.vector3(1.75, 1.25, 0.45), y = 1.78,
+        half_width = 0.875, half_depth = 0.225, color = COLORS.overhead,
+    },
+    block = {
+        scale = vmath.vector3(1.55, 2.30, 0.80), y = 1.15,
+        half_width = 0.775, half_depth = 0.40, color = COLORS.block,
+    },
+}
+
+-- Reused scratch vectors: go.set_position/go.set_scale copy the values, so
+-- per-frame movement does not need a fresh vmath object for every object.
+local TMP_POSITION = vmath.vector3()
+local TMP_SCALE = vmath.vector3()
+
+local function set_tint(id, color)
+    go.set(id .. "#model", "tint", color)
+end
+
+local function set_position(id, x, y, z)
+    TMP_POSITION.x = x
+    TMP_POSITION.y = y
+    TMP_POSITION.z = z
+    go.set_position(TMP_POSITION, id)
+end
+
+local function set_scale(id, x, y, z)
+    TMP_SCALE.x = x
+    TMP_SCALE.y = y
+    TMP_SCALE.z = z
+    go.set_scale(TMP_SCALE, id)
+end
+
+local function play_sound(name)
+    sound.play("#" .. name)
+end
+
+local function load_best_score()
+    local ok, data = pcall(function()
+        local path = sys.get_save_file(config.SAVE_APPLICATION_ID, config.SAVE_FILE_NAME)
+        return sys.load(path)
+    end)
+    if ok then
+        return save_logic.best_score_from(data)
+    end
+    return 0
+end
+
+local function save_best_score(best_score)
+    local normalized = save_logic.normalize({ best_score = best_score })
+    local ok = pcall(function()
+        local path = sys.get_save_file(config.SAVE_APPLICATION_ID, config.SAVE_FILE_NAME)
+        sys.save(path, normalized)
+    end)
+    return ok
+end
+
+local function current_score(self)
+    return save_logic.sanitize_best_score(
+        spawn_logic.score_for(self.distance or 0, self.coins or 0))
+end
+
+-- Persist a new best as soon as the run is interrupted. If the write fails,
+-- save_dirty stays set so final() retries instead of silently losing it.
+local function checkpoint_best_score(self)
+    local score = current_score(self)
+    if score > self.best_score then
+        self.best_score = score
+        self.save_dirty = true
+    end
+    if self.save_dirty then
+        self.save_dirty = not save_best_score(self.best_score)
+    end
+end
+
+local function send_hud(self, force)
+    local score = current_score(self)
+    if not force and score == self.last_hud_score and self.state == self.last_hud_state then
+        return
+    end
+    self.last_hud_score = score
+    self.last_hud_state = self.state
+    msg.post("/hud#hud", HASH_HUD_UPDATE, {
+        state = self.state,
+        score = score,
+        coins = self.coins,
+        best_score = math.max(self.best_score, score),
+        distance = math.floor(self.distance),
+    })
+end
+
+local function make_pool(prefix, count, mesh_id)
+    local pool = { items = {}, free = count, cursor = 1 }
+    for i = 1, count do
+        pool.items[i] = {
+            pool = pool,
+            id = "/" .. prefix .. "_" .. i,
+            mesh_id = mesh_id,
+            active = false,
+            lane = 2,
+            x = 0,
+            y = -60,
+            z = 0,
+            kind = nil,
+            spin = i * 0.37,
+        }
+    end
+    return pool
+end
+
+local function acquire(pool)
+    if pool.free <= 0 then
+        return nil
+    end
+    local count = #pool.items
+    for offset = 0, count - 1 do
+        local index = ((pool.cursor + offset - 1) % count) + 1
+        local item = pool.items[index]
+        if not item.active then
+            item.active = true
+            pool.free = pool.free - 1
+            pool.cursor = index % count + 1
+            return item
+        end
+    end
+    pool.free = 0
+    return nil
+end
+
+local function set_item_mesh_enabled(item, enabled)
+    -- The glTF mesh id is the mesh name authored by tools/generate_assets.py
+    -- ("sphere" for coins, "cube" for obstacles). Disabling inactive pool
+    -- meshes removes them from rendering instead of merely hiding them
+    -- below the track.
+    model.set_mesh_enabled(item.id .. "#model", item.mesh_id, enabled)
+end
+
+local function release(item)
+    if item.active then
+        item.active = false
+        item.pool.free = item.pool.free + 1
+    end
+    item.y = -60
+    set_position(item.id, item.x, item.y, item.z)
+    set_item_mesh_enabled(item, false)
+end
+
+local function spawn_coin(self, lane, z, y)
+    local coin = acquire(self.coin_pool)
+    if not coin then
+        return false
+    end
+    coin.lane = lane
+    coin.x = config.LANES[lane]
+    coin.y = y
+    coin.z = z
+    set_position(coin.id, coin.x, coin.y, coin.z)
+    set_item_mesh_enabled(coin, true)
+    return true
+end
+
+local function spawn_obstacle(self, lane, kind, z)
+    local obstacle = acquire(self.obstacle_pool)
+    if not obstacle then
+        return false
+    end
+    local visual = OBSTACLE_VISUALS[kind]
+    obstacle.lane = lane
+    obstacle.kind = kind
+    obstacle.x = config.LANES[lane]
+    obstacle.y = visual.y
+    obstacle.z = z
+    go.set_scale(visual.scale, obstacle.id)
+    set_tint(obstacle.id, visual.color)
+    set_position(obstacle.id, obstacle.x, obstacle.y, obstacle.z)
+    set_item_mesh_enabled(obstacle, true)
+    return true
+end
+
+local function spawn_pattern(self, pattern, z)
+    if pattern.kind == "coins" then
+        for i = 0, pattern.count - 1 do
+            local y = 0.68
+            if pattern.arc then
+                local t = pattern.count > 1 and i / (pattern.count - 1) or 0
+                y = 0.68 + math.sin(t * math.pi) * 1.25
+            end
+            spawn_coin(self, pattern.lane, z - i * config.COIN_SPACING, y)
+        end
+    else
+        for _, obstacle in ipairs(pattern.obstacles) do
+            spawn_obstacle(self, obstacle.lane, obstacle.kind, z)
+        end
+        if pattern.coin_lane and pattern.coin_count and pattern.coin_count > 0 then
+            for i = 0, pattern.coin_count - 1 do
+                spawn_coin(self, pattern.coin_lane, z + config.OBSTACLE_COIN_LEAD - i * config.COIN_SPACING, 0.68)
+            end
+        end
+    end
+end
+
+local function update_spawning(self)
+    while self.next_pattern_distance <= self.distance + config.SPAWN_AHEAD_DISTANCE do
+        local pattern_distance = self.next_pattern_distance
+        local z = -(pattern_distance - self.distance)
+        local difficulty = spawn_logic.difficulty_for_distance(pattern_distance)
+        local pattern = spawn_logic.next_pattern(math.random, difficulty, pattern_distance)
+        -- Never plant a partial pattern: fairness and pool capacity are
+        -- checked before the first coin or obstacle is acquired. The
+        -- schedule advances either way, so a rejected pattern cannot spin.
+        if spawn_logic.is_fair(pattern) then
+            local need_coins, need_obstacles = spawn_logic.pattern_counts(pattern)
+            if self.coin_pool.free >= need_coins
+                and self.obstacle_pool.free >= need_obstacles then
+                spawn_pattern(self, pattern, z)
+            end
+        end
+        local speed = spawn_logic.speed_for_distance(pattern_distance)
+        self.next_pattern_distance = pattern_distance
+            + spawn_logic.next_gap(math.random, speed, difficulty, pattern)
+    end
+end
+
+local function reset_scenery(self)
+    self.stripes = {}
+    for i = 1, config.STRIPE_COUNT do
+        local z = 8 - (i - 1) * config.STRIPE_SPACING
+        self.stripes[i] = { id = "/stripe_" .. i, z = z }
+        set_position(self.stripes[i].id, 0, 0.035, z)
+    end
+
+    self.posts = {}
+    for i = 1, config.POST_COUNT_PER_SIDE do
+        local z = 6 - (i - 1) * config.POST_SPACING
+        self.posts[#self.posts + 1] = { id = "/post_l_" .. i, x = -4.15, z = z }
+        self.posts[#self.posts + 1] = { id = "/post_r_" .. i, x = 4.15, z = z }
+    end
+    for _, post in ipairs(self.posts) do
+        set_position(post.id, post.x, 0.8, post.z)
+    end
+
+    self.bushes = {}
+    for i = 1, config.BUSH_COUNT_PER_SIDE do
+        local z = 2 - (i - 1) * config.BUSH_SPACING
+        self.bushes[#self.bushes + 1] = { id = "/bush_l_" .. i, x = -6.4, z = z }
+        self.bushes[#self.bushes + 1] = { id = "/bush_r_" .. i, x = 6.4, z = z }
+    end
+    for _, bush in ipairs(self.bushes) do
+        set_position(bush.id, bush.x, 0.95, bush.z)
+    end
+
+    self.clouds = {}
+    local cloud_x = { -8, 7, -11, 10, -6, 12 }
+    local cloud_y = { 9, 11, 13, 9.5, 12, 14 }
+    for i = 1, config.CLOUD_COUNT do
+        local z = -12 - (i - 1) * config.CLOUD_SPACING
+        self.clouds[i] = { id = "/cloud_" .. i, x = cloud_x[i], y = cloud_y[i], z = z }
+        set_position(self.clouds[i].id, cloud_x[i], cloud_y[i], z)
+    end
+end
+
+local function reset_game(self, state)
+    self.state = state
+    self.distance = 0
+    self.coins = 0
+    self.speed = config.BASE_SPEED
+    self.time = 0
+    self.state_time = 0
+    self.next_pattern_distance = config.FIRST_PATTERN_DISTANCE
+    self.last_hud_score = -1
+    self.last_hud_state = ""
+    player_logic.reset(self.player)
+
+    for _, coin in ipairs(self.coin_pool.items) do
+        release(coin)
+    end
+    for _, obstacle in ipairs(self.obstacle_pool.items) do
+        release(obstacle)
+    end
+    reset_scenery(self)
+    update_spawning(self)
+    send_hud(self, true)
+end
+
+local function start_game(self)
+    if self.state == "ready" then
+        self.state = "playing"
+        self.state_time = 0
+        play_sound("click_sound")
+        send_hud(self, true)
+    elseif self.state == "paused" then
+        self.state = "playing"
+        self.state_time = 0
+        play_sound("click_sound")
+        send_hud(self, true)
+    elseif self.state == "game_over" and self.state_time > 0.65 then
+        reset_game(self, "playing")
+        play_sound("click_sound")
+    end
+end
+
+local function game_over(self)
+    if self.state ~= "playing" then
+        return
+    end
+    self.state = "game_over"
+    self.state_time = 0
+    checkpoint_best_score(self)
+    play_sound("crash_sound")
+    send_hud(self, true)
+end
+
+local function pause_game(self, play_click)
+    if self.state ~= "playing" then
+        return
+    end
+    self.state = "paused"
+    self.state_time = 0
+    self.touch = nil
+    checkpoint_best_score(self)
+    if play_click then
+        play_sound("click_sound")
+    end
+    send_hud(self, true)
+end
+
+local function toggle_pause(self)
+    if self.state == "playing" then
+        pause_game(self, true)
+    elseif self.state == "paused" then
+        start_game(self)
+    end
+end
+
+local function clear_touch_tracking(self)
+    self.touch = nil
+    self.touch_state = touch_guard.new()
+end
+
+local function reset_window_touch_state(self)
+    clear_touch_tracking(self)
+    -- The GUI component owns a separate touch guard for the pause button.
+    -- Reset it too, so a finger held across an app switch cannot block or
+    -- activate the next independent touch when the app regains focus.
+    msg.post("/hud#hud", HASH_CANCEL_TOUCH)
+end
+
+local function on_window_event(self, event, data)
+    if event == window.WINDOW_EVENT_FOCUS_LOST then
+        reset_window_touch_state(self)
+        pause_game(self, false)
+    elseif event == window.WINDOW_EVENT_FOCUS_GAINED then
+        -- Focus regain only clears stale input. It must never resume a run.
+        reset_window_touch_state(self)
+    end
+end
+
+local function do_action(self, action)
+    if self.state == "ready" then
+        -- The first directional input both starts the run and is applied,
+        -- so an opening swipe is never swallowed.
+        start_game(self)
+    elseif self.state == "paused" then
+        if action == "tap" or action == "up" then
+            start_game(self)
+        end
+        return
+    elseif self.state == "game_over" then
+        -- Any action retries after the crash-protection delay; the action
+        -- itself is consumed so the new run starts from a neutral state.
+        start_game(self)
+        return
+    end
+
+    if self.state ~= "playing" then
+        return
+    end
+    if action == "left" or action == "right" then
+        if player_logic.move(self.player, action == "left" and -1 or 1) then
+            play_sound("swipe_sound")
+        end
+    elseif action == "up" then
+        if player_logic.jump(self.player) then
+            play_sound("jump_sound")
+        end
+    elseif action == "down" then
+        if player_logic.slide(self.player) then
+            play_sound("slide_sound")
+        end
+    end
+end
+
+local function update_player_visual(self, dt)
+    local player = self.player
+    local sliding = player_logic.is_sliding(player)
+    local running = self.state == "playing" and player.grounded and not sliding
+    local bob = 0
+    if self.state == "ready" then
+        bob = math.sin(self.time * 3.2) * 0.05
+    elseif running then
+        bob = math.abs(math.sin(self.time * 13.0)) * 0.07
+    end
+
+    local base_y = player.y + bob
+    local lane_tilt = (config.LANES[player.lane] - player.x) * -0.16
+    local fall_tilt = 0
+    if self.state == "game_over" then
+        fall_tilt = math.min(1.25, self.state_time * 3.2)
+    end
+    local body_rotation = vmath.quat_rotation_z(lane_tilt)
+    if fall_tilt > 0 then
+        body_rotation = vmath.quat_rotation_x(-fall_tilt)
+    end
+
+    if sliding then
+        set_scale("/player_body", 0.88, 0.48, 1.15)
+        set_position("/player_body", player.x, base_y + 0.28, 0.08)
+        set_position("/player_head", player.x, base_y + 0.55, -0.48)
+        set_position("/player_cap", player.x, base_y + 0.82, -0.48)
+        set_position("/player_brim", player.x, base_y + 0.74, -0.86)
+        set_position("/player_arm_l", player.x - 0.56, base_y + 0.30, 0.18)
+        set_position("/player_arm_r", player.x + 0.56, base_y + 0.30, 0.18)
+        set_position("/player_leg_l", player.x - 0.24, base_y + 0.16, -0.72)
+        set_position("/player_leg_r", player.x + 0.24, base_y + 0.16, -0.72)
+    else
+        set_scale("/player_body", 0.85, 0.95, 0.85)
+        set_position("/player_body", player.x, base_y + 0.62, 0)
+        set_position("/player_head", player.x, base_y + 1.38, 0)
+        set_position("/player_cap", player.x, base_y + 1.68, 0)
+        set_position("/player_brim", player.x, base_y + 1.60, -0.42)
+        local swing = running and math.sin(self.time * 13.0) * 0.42 or 0
+        local leg_swing = running and math.sin(self.time * 13.0) * 0.48 or 0
+        if not player.grounded then
+            swing = 0.25
+            leg_swing = 0.28
+        end
+        set_position("/player_arm_l", player.x - 0.56, base_y + 0.68, swing)
+        set_position("/player_arm_r", player.x + 0.56, base_y + 0.68, -swing)
+        set_position("/player_leg_l", player.x - 0.24, base_y + 0.18, -leg_swing)
+        set_position("/player_leg_r", player.x + 0.24, base_y + 0.18, leg_swing)
+    end
+
+    go.set_rotation(body_rotation, "/player_body")
+    go.set_rotation(body_rotation, "/player_head")
+    go.set_rotation(body_rotation, "/player_cap")
+end
+
+local function update_camera(self)
+    local sway = self.state == "ready" and math.sin(self.time * 0.8) * 0.25 or 0
+    set_position("/camera", self.player.x * 0.34 + sway, 6.45 + self.player.y * 0.22, 9.4)
+    go.set_rotation(vmath.quat_rotation_x(-0.52), "/camera")
+end
+
+local function move_scenery(self, dz, dt)
+    if dz == 0 then
+        for _, cloud in ipairs(self.clouds) do
+            cloud.z = cloud.z + dt * 0.35
+            if cloud.z > 16 then
+                cloud.z = cloud.z - config.CLOUD_COUNT * config.CLOUD_SPACING
+            end
+            set_position(cloud.id, cloud.x, cloud.y, cloud.z)
+        end
+        return
+    end
+    for _, stripe in ipairs(self.stripes) do
+        stripe.z = stripe.z + dz
+        if stripe.z > 13 then
+            stripe.z = stripe.z - config.STRIPE_COUNT * config.STRIPE_SPACING
+        end
+        set_position(stripe.id, 0, 0.035, stripe.z)
+    end
+    for _, post in ipairs(self.posts) do
+        post.z = post.z + dz
+        if post.z > 13 then
+            post.z = post.z - config.POST_COUNT_PER_SIDE * config.POST_SPACING
+        end
+        set_position(post.id, post.x, 0.8, post.z)
+    end
+    for _, bush in ipairs(self.bushes) do
+        bush.z = bush.z + dz
+        if bush.z > 13 then
+            bush.z = bush.z - config.BUSH_COUNT_PER_SIDE * config.BUSH_SPACING
+        end
+        set_position(bush.id, bush.x, 0.95, bush.z)
+    end
+    for _, cloud in ipairs(self.clouds) do
+        cloud.z = cloud.z + dz * 0.18 + dt * 0.35
+        if cloud.z > 16 then
+            cloud.z = cloud.z - config.CLOUD_COUNT * config.CLOUD_SPACING
+        end
+        set_position(cloud.id, cloud.x, cloud.y, cloud.z)
+    end
+end
+
+local function update_coins(self, dz, dt)
+    for _, coin in ipairs(self.coin_pool.items) do
+        if coin.active then
+            local previous_z = coin.z
+            coin.z = coin.z + dz
+            coin.spin = coin.spin + dt * 4.5
+            go.set_rotation(vmath.quat_rotation_y(coin.spin), coin.id)
+            if coin.z > config.DESPAWN_Z then
+                release(coin)
+            else
+                set_position(coin.id, coin.x, coin.y, coin.z)
+                if self.state == "playing"
+                    and previous_z < 0.85 and coin.z > -0.85
+                    and math.abs(coin.x - self.player.x) < 1.0
+                    and math.abs(coin.y - (0.68 + self.player.y)) < 1.08 then
+                    self.coins = self.coins + 1
+                    release(coin)
+                    play_sound("coin_sound")
+                    send_hud(self, true)
+                end
+            end
+        end
+    end
+end
+
+local function update_obstacles(self, dz)
+    for _, obstacle in ipairs(self.obstacle_pool.items) do
+        if obstacle.active then
+            local previous_z = obstacle.z
+            obstacle.z = obstacle.z + dz
+            if obstacle.z > config.DESPAWN_Z then
+                release(obstacle)
+            else
+                set_position(obstacle.id, obstacle.x, obstacle.y, obstacle.z)
+                local visual = OBSTACLE_VISUALS[obstacle.kind]
+                local z_threshold = visual.half_depth + config.PLAYER_HALF_DEPTH
+                local x_threshold = visual.half_width + config.PLAYER_HALF_WIDTH
+                if self.state == "playing"
+                    and previous_z < z_threshold and obstacle.z > -z_threshold
+                    and math.abs(obstacle.x - self.player.x) < x_threshold
+                    and player_logic.collides(self.player, obstacle.kind) then
+                    game_over(self)
+                    return
+                end
+            end
+        end
+    end
+end
+
+local function apply_static_tints()
+    set_tint("/ground", COLORS.ground)
+    set_tint("/track", COLORS.track)
+    set_tint("/lane_line_l", COLORS.line)
+    set_tint("/lane_line_r", COLORS.line)
+    set_tint("/rail_l", COLORS.rail)
+    set_tint("/rail_r", COLORS.rail)
+    for i = 1, config.STRIPE_COUNT do
+        set_tint("/stripe_" .. i, COLORS.stripe)
+    end
+    for i = 1, config.POST_COUNT_PER_SIDE do
+        set_tint("/post_l_" .. i, COLORS.post)
+        set_tint("/post_r_" .. i, COLORS.post)
+    end
+    for i = 1, config.BUSH_COUNT_PER_SIDE do
+        set_tint("/bush_l_" .. i, COLORS.bush)
+        set_tint("/bush_r_" .. i, COLORS.bush)
+    end
+    for i = 1, config.CLOUD_COUNT do
+        set_tint("/cloud_" .. i, COLORS.cloud)
+    end
+    set_tint("/player_body", COLORS.player_body)
+    set_tint("/player_head", COLORS.player_skin)
+    set_tint("/player_cap", COLORS.player_cap)
+    set_tint("/player_brim", COLORS.player_cap)
+    set_tint("/player_arm_l", COLORS.player_body)
+    set_tint("/player_arm_r", COLORS.player_body)
+    set_tint("/player_leg_l", COLORS.player_dark)
+    set_tint("/player_leg_r", COLORS.player_dark)
+    for i = 1, config.COIN_POOL_SIZE do
+        set_tint("/coin_" .. i, COLORS.coin)
+    end
+end
+
+function init(self)
+    -- os.time() alone repeats for every launch inside the same second.
+    -- Mixing in the fractional process clock makes back-to-back launches
+    -- produce different runs while staying inside Lua number precision.
+    local seed = (os.time() * 1000003
+        + math.floor((os.clock() % 1) * 1000000)) % 2147483647
+    math.randomseed(seed)
+    -- Discard the first few values; some Lua implementations correlate them.
+    for _ = 1, 8 do
+        math.random()
+    end
+
+    self.player = player_logic.new()
+    self.coin_pool = make_pool("coin", config.COIN_POOL_SIZE, "sphere")
+    self.obstacle_pool = make_pool("obstacle", config.OBSTACLE_POOL_SIZE, "cube")
+    self.best_score = load_best_score()
+    self.save_dirty = false
+    clear_touch_tracking(self)
+
+    apply_static_tints()
+    window.set_listener(on_window_event)
+    msg.post(".", "acquire_input_focus")
+    -- Acquire HUD focus after the controller so the real pause button gets
+    -- first chance to consume its own touch. Other touches fall through.
+    msg.post("/hud#hud", "acquire_input_focus")
+    reset_game(self, "ready")
+    update_player_visual(self, 0)
+    update_camera(self)
+end
+
+function update(self, dt)
+    if type(dt) ~= "number" or dt ~= dt or dt < 0 then
+        dt = 0
+    end
+    dt = math.min(dt, 0.05)
+    if self.state == "paused" then
+        return
+    end
+    self.time = self.time + dt
+    self.state_time = self.state_time + dt
+
+    if self.state == "playing" then
+        self.speed = spawn_logic.speed_for_distance(self.distance)
+        local dz = self.speed * dt
+        self.distance = self.distance + dz
+        player_logic.update(self.player, dt)
+        update_spawning(self)
+        move_scenery(self, dz, dt)
+        update_coins(self, dz, dt)
+        update_obstacles(self, dz)
+        send_hud(self, false)
+    elseif self.state == "ready" then
+        move_scenery(self, 0, dt)
+        update_coins(self, 0, dt)
+    elseif self.state == "game_over" then
+        move_scenery(self, 0, dt)
+        update_coins(self, 0, dt)
+    end
+
+    update_player_visual(self, dt)
+    update_camera(self)
+end
+
+function on_input(self, action_id, action)
+    if action_id == HASH_TOUCH_MULTI then
+        local _, _, blocked = touch_guard.update(
+            self.touch_state, action and action.touch)
+        if blocked then
+            -- A two-finger gesture must never become overlapping commands or
+            -- leave a half-completed swipe alive.
+            self.touch = nil
+        end
+        return false
+    elseif action_id == HASH_LEFT and action.pressed then
+        do_action(self, "left")
+    elseif action_id == HASH_RIGHT and action.pressed then
+        do_action(self, "right")
+    elseif action_id == HASH_UP and action.pressed then
+        do_action(self, "up")
+    elseif action_id == HASH_DOWN and action.pressed then
+        do_action(self, "down")
+    elseif action_id == HASH_JUMP and action.pressed then
+        do_action(self, "up")
+    elseif action_id == HASH_PAUSE and action.pressed then
+        toggle_pause(self)
+    elseif action_id == HASH_RESTART and action.pressed then
+        if self.state == "ready" then
+            start_game(self)
+        elseif self.state == "paused"
+            or (self.state == "game_over" and self.state_time > 0.65) then
+            reset_game(self, "playing")
+        end
+    elseif action_id == HASH_TOUCH then
+        if not touch_guard.accept_single(self.touch_state, action) then
+            self.touch = nil
+            return false
+        end
+        if action.pressed then
+            if type(action.x) == "number" and type(action.y) == "number" then
+                self.touch = {
+                    start_x = action.x,
+                    start_y = action.y,
+                    consumed = false,
+                }
+            else
+                self.touch = nil
+            end
+        elseif self.touch and not self.touch.consumed then
+            if type(action.x) ~= "number" or type(action.y) ~= "number" then
+                -- Defensive cleanup for cancelled/platform-generated events.
+                self.touch = nil
+                return false
+            end
+            local dx = action.x - self.touch.start_x
+            local dy = action.y - self.touch.start_y
+            local classified = gesture.classify(dx, dy)
+            if classified ~= "tap" then
+                self.touch.consumed = true
+                do_action(self, classified)
+            elseif action.released then
+                self.touch.consumed = true
+                -- The pause button is handled by gui/hud.gui_script with
+                -- gui.pick_node(), so safe-area/layout changes cannot
+                -- desynchronize the visible button from its touch area.
+                do_action(self, "tap")
+            end
+        end
+        if action.released then
+            self.touch = nil
+        end
+    end
+end
+
+function on_message(self, message_id, message, sender)
+    if message_id == HASH_TOGGLE_PAUSE then
+        toggle_pause(self)
+    end
+end
+
+function final(self)
+    window.set_listener(nil)
+    if self.best_score ~= nil then
+        checkpoint_best_score(self)
+    end
+end

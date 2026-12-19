@@ -1,0 +1,53 @@
+name: Validate
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DEFOLD_VERSION: "1.14.2"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Lua
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y lua5.4
+      - name: Verify generated collection is reproducible
+        run: |
+          python3 tools/generate_collection.py
+          git diff --exit-code -- main/main.collection
+      - name: Validate and test
+        run: |
+          python3 tools/validate_project.py
+          lua5.4 tests/run_tests.lua
+          for file in main/*.lua main/*.script gui/*.gui_script tests/*.lua; do
+            luac5.4 -p "$file"
+          done
+      - name: Set up Java 25
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "25"
+      - name: Download pinned Bob
+        run: |
+          curl --fail --location --retry 3 --output bob.jar "https://github.com/defold/defold/releases/download/${DEFOLD_VERSION}/bob.jar"
+          java --enable-native-access=ALL-UNNAMED -jar bob.jar --version
+      - name: Build resources with Bob
+        run: java --enable-native-access=ALL-UNNAMED -jar bob.jar --platform x86_64-linux --variant headless resolve distclean build

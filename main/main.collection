@@ -1,0 +1,3142 @@
+name: "main"
+scale_along_z: 0
+embedded_instances {
+  id: "controller"
+  data: "components {\n  id: \"game_controller\"\n  component: \"/main/game_controller.script\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\ncomponents {\n  id: \"coin_sound\"\n  component: \"/assets/sounds/coin.sound\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\ncomponents {\n  id: \"jump_sound\"\n  component: \"/assets/sounds/jump.sound\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\ncomponents {\n  id: \"slide_sound\"\n  component: \"/assets/sounds/slide.sound\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\ncomponents {\n  id: \"swipe_sound\"\n  component: \"/assets/sounds/swipe.sound\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\ncomponents {\n  id: \"click_sound\"\n  component: \"/assets/sounds/click.sound\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\ncomponents {\n  id: \"crash_sound\"\n  component: \"/assets/sounds/crash.sound\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: 0
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 1
+    y: 1
+    z: 1
+  }
+}
+embedded_instances {
+  id: "camera"
+  data: "components {\n  id: \"camera\"\n  component: \"/main/camera.camera\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: 6.45
+    z: 9.4
+  }
+  rotation {
+    x: -0.257081
+    y: 0
+    z: 0
+    w: 0.96639
+  }
+  scale3 {
+    x: 1
+    y: 1
+    z: 1
+  }
+}
+embedded_instances {
+  id: "hud"
+  data: "components {\n  id: \"hud\"\n  component: \"/gui/hud.gui\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: 0
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 1
+    y: 1
+    z: 1
+  }
+}
+embedded_instances {
+  id: "ground"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/quad.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: 0
+    z: -34
+  }
+  rotation {
+    x: -0.707107
+    y: 0
+    z: 0
+    w: 0.707107
+  }
+  scale3 {
+    x: 9
+    y: 46
+    z: 1
+  }
+}
+embedded_instances {
+  id: "track"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/quad.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: 0.02
+    z: -34
+  }
+  rotation {
+    x: -0.707107
+    y: 0
+    z: 0
+    w: 0.707107
+  }
+  scale3 {
+    x: 3.9
+    y: 46
+    z: 1
+  }
+}
+embedded_instances {
+  id: "lane_line_l"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/quad.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: -1.1
+    y: 0.04
+    z: -34
+  }
+  rotation {
+    x: -0.707107
+    y: 0
+    z: 0
+    w: 0.707107
+  }
+  scale3 {
+    x: 0.045
+    y: 46
+    z: 1
+  }
+}
+embedded_instances {
+  id: "lane_line_r"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/quad.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 1.1
+    y: 0.04
+    z: -34
+  }
+  rotation {
+    x: -0.707107
+    y: 0
+    z: 0
+    w: 0.707107
+  }
+  scale3 {
+    x: 0.045
+    y: 46
+    z: 1
+  }
+}
+embedded_instances {
+  id: "rail_l"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: -3.95
+    y: 0.18
+    z: -34
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.18
+    y: 0.35
+    z: 92
+  }
+}
+embedded_instances {
+  id: "rail_r"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 3.95
+    y: 0.18
+    z: -34
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.18
+    y: 0.35
+    z: 92
+  }
+}
+embedded_instances {
+  id: "stripe_1"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: 0.035
+    z: 8
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 7.4
+    y: 0.05
+    z: 0.24
+  }
+}
+embedded_instances {
+  id: "stripe_2"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: 0.035
+    z: 2
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 7.4
+    y: 0.05
+    z: 0.24
+  }
+}
+embedded_instances {
+  id: "stripe_3"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: 0.035
+    z: -4
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 7.4
+    y: 0.05
+    z: 0.24
+  }
+}
+embedded_instances {
+  id: "stripe_4"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: 0.035
+    z: -10
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 7.4
+    y: 0.05
+    z: 0.24
+  }
+}
+embedded_instances {
+  id: "stripe_5"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: 0.035
+    z: -16
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 7.4
+    y: 0.05
+    z: 0.24
+  }
+}
+embedded_instances {
+  id: "stripe_6"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: 0.035
+    z: -22
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 7.4
+    y: 0.05
+    z: 0.24
+  }
+}
+embedded_instances {
+  id: "stripe_7"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: 0.035
+    z: -28
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 7.4
+    y: 0.05
+    z: 0.24
+  }
+}
+embedded_instances {
+  id: "stripe_8"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: 0.035
+    z: -34
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 7.4
+    y: 0.05
+    z: 0.24
+  }
+}
+embedded_instances {
+  id: "stripe_9"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: 0.035
+    z: -40
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 7.4
+    y: 0.05
+    z: 0.24
+  }
+}
+embedded_instances {
+  id: "stripe_10"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: 0.035
+    z: -46
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 7.4
+    y: 0.05
+    z: 0.24
+  }
+}
+embedded_instances {
+  id: "stripe_11"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: 0.035
+    z: -52
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 7.4
+    y: 0.05
+    z: 0.24
+  }
+}
+embedded_instances {
+  id: "stripe_12"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: 0.035
+    z: -58
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 7.4
+    y: 0.05
+    z: 0.24
+  }
+}
+embedded_instances {
+  id: "stripe_13"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: 0.035
+    z: -64
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 7.4
+    y: 0.05
+    z: 0.24
+  }
+}
+embedded_instances {
+  id: "stripe_14"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: 0.035
+    z: -70
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 7.4
+    y: 0.05
+    z: 0.24
+  }
+}
+embedded_instances {
+  id: "post_l_1"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: -4.15
+    y: 0.8
+    z: 6
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.14
+    y: 1.6
+    z: 0.14
+  }
+}
+embedded_instances {
+  id: "post_r_1"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 4.15
+    y: 0.8
+    z: 6
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.14
+    y: 1.6
+    z: 0.14
+  }
+}
+embedded_instances {
+  id: "post_l_2"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: -4.15
+    y: 0.8
+    z: -4
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.14
+    y: 1.6
+    z: 0.14
+  }
+}
+embedded_instances {
+  id: "post_r_2"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 4.15
+    y: 0.8
+    z: -4
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.14
+    y: 1.6
+    z: 0.14
+  }
+}
+embedded_instances {
+  id: "post_l_3"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: -4.15
+    y: 0.8
+    z: -14
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.14
+    y: 1.6
+    z: 0.14
+  }
+}
+embedded_instances {
+  id: "post_r_3"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 4.15
+    y: 0.8
+    z: -14
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.14
+    y: 1.6
+    z: 0.14
+  }
+}
+embedded_instances {
+  id: "post_l_4"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: -4.15
+    y: 0.8
+    z: -24
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.14
+    y: 1.6
+    z: 0.14
+  }
+}
+embedded_instances {
+  id: "post_r_4"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 4.15
+    y: 0.8
+    z: -24
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.14
+    y: 1.6
+    z: 0.14
+  }
+}
+embedded_instances {
+  id: "post_l_5"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: -4.15
+    y: 0.8
+    z: -34
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.14
+    y: 1.6
+    z: 0.14
+  }
+}
+embedded_instances {
+  id: "post_r_5"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 4.15
+    y: 0.8
+    z: -34
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.14
+    y: 1.6
+    z: 0.14
+  }
+}
+embedded_instances {
+  id: "post_l_6"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: -4.15
+    y: 0.8
+    z: -44
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.14
+    y: 1.6
+    z: 0.14
+  }
+}
+embedded_instances {
+  id: "post_r_6"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 4.15
+    y: 0.8
+    z: -44
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.14
+    y: 1.6
+    z: 0.14
+  }
+}
+embedded_instances {
+  id: "post_l_7"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: -4.15
+    y: 0.8
+    z: -54
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.14
+    y: 1.6
+    z: 0.14
+  }
+}
+embedded_instances {
+  id: "post_r_7"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 4.15
+    y: 0.8
+    z: -54
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.14
+    y: 1.6
+    z: 0.14
+  }
+}
+embedded_instances {
+  id: "post_l_8"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: -4.15
+    y: 0.8
+    z: -64
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.14
+    y: 1.6
+    z: 0.14
+  }
+}
+embedded_instances {
+  id: "post_r_8"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 4.15
+    y: 0.8
+    z: -64
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.14
+    y: 1.6
+    z: 0.14
+  }
+}
+embedded_instances {
+  id: "post_l_9"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: -4.15
+    y: 0.8
+    z: -74
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.14
+    y: 1.6
+    z: 0.14
+  }
+}
+embedded_instances {
+  id: "post_r_9"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 4.15
+    y: 0.8
+    z: -74
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.14
+    y: 1.6
+    z: 0.14
+  }
+}
+embedded_instances {
+  id: "bush_l_1"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: -6.4
+    y: 0.95
+    z: 2
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 1.7
+    y: 1.9
+    z: 1.7
+  }
+}
+embedded_instances {
+  id: "bush_r_1"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 6.4
+    y: 0.95
+    z: 2
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 1.7
+    y: 1.9
+    z: 1.7
+  }
+}
+embedded_instances {
+  id: "bush_l_2"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: -6.4
+    y: 0.95
+    z: -11
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 1.7
+    y: 1.9
+    z: 1.7
+  }
+}
+embedded_instances {
+  id: "bush_r_2"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 6.4
+    y: 0.95
+    z: -11
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 1.7
+    y: 1.9
+    z: 1.7
+  }
+}
+embedded_instances {
+  id: "bush_l_3"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: -6.4
+    y: 0.95
+    z: -24
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 1.7
+    y: 1.9
+    z: 1.7
+  }
+}
+embedded_instances {
+  id: "bush_r_3"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 6.4
+    y: 0.95
+    z: -24
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 1.7
+    y: 1.9
+    z: 1.7
+  }
+}
+embedded_instances {
+  id: "bush_l_4"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: -6.4
+    y: 0.95
+    z: -37
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 1.7
+    y: 1.9
+    z: 1.7
+  }
+}
+embedded_instances {
+  id: "bush_r_4"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 6.4
+    y: 0.95
+    z: -37
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 1.7
+    y: 1.9
+    z: 1.7
+  }
+}
+embedded_instances {
+  id: "bush_l_5"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: -6.4
+    y: 0.95
+    z: -50
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 1.7
+    y: 1.9
+    z: 1.7
+  }
+}
+embedded_instances {
+  id: "bush_r_5"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 6.4
+    y: 0.95
+    z: -50
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 1.7
+    y: 1.9
+    z: 1.7
+  }
+}
+embedded_instances {
+  id: "bush_l_6"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: -6.4
+    y: 0.95
+    z: -63
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 1.7
+    y: 1.9
+    z: 1.7
+  }
+}
+embedded_instances {
+  id: "bush_r_6"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 6.4
+    y: 0.95
+    z: -63
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 1.7
+    y: 1.9
+    z: 1.7
+  }
+}
+embedded_instances {
+  id: "bush_l_7"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: -6.4
+    y: 0.95
+    z: -76
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 1.7
+    y: 1.9
+    z: 1.7
+  }
+}
+embedded_instances {
+  id: "bush_r_7"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 6.4
+    y: 0.95
+    z: -76
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 1.7
+    y: 1.9
+    z: 1.7
+  }
+}
+embedded_instances {
+  id: "cloud_1"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: -8
+    y: 9
+    z: -12
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 4.4
+    y: 1.4
+    z: 2.4
+  }
+}
+embedded_instances {
+  id: "cloud_2"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 7
+    y: 11
+    z: -26
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 4.4
+    y: 1.4
+    z: 2.4
+  }
+}
+embedded_instances {
+  id: "cloud_3"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: -11
+    y: 13
+    z: -40
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 4.4
+    y: 1.4
+    z: 2.4
+  }
+}
+embedded_instances {
+  id: "cloud_4"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 10
+    y: 9.5
+    z: -54
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 4.4
+    y: 1.4
+    z: 2.4
+  }
+}
+embedded_instances {
+  id: "cloud_5"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: -6
+    y: 12
+    z: -68
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 4.4
+    y: 1.4
+    z: 2.4
+  }
+}
+embedded_instances {
+  id: "cloud_6"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 12
+    y: 14
+    z: -82
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 4.4
+    y: 1.4
+    z: 2.4
+  }
+}
+embedded_instances {
+  id: "player_body"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: 0.62
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.85
+    y: 0.95
+    z: 0.85
+  }
+}
+embedded_instances {
+  id: "player_head"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: 1.38
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.68
+    y: 0.68
+    z: 0.68
+  }
+}
+embedded_instances {
+  id: "player_cap"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: 1.68
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.72
+    y: 0.18
+    z: 0.72
+  }
+}
+embedded_instances {
+  id: "player_brim"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: 1.6
+    z: -0.42
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.08
+    z: 0.38
+  }
+}
+embedded_instances {
+  id: "player_arm_l"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: -0.56
+    y: 0.68
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.24
+    y: 0.72
+    z: 0.24
+  }
+}
+embedded_instances {
+  id: "player_arm_r"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0.56
+    y: 0.68
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.24
+    y: 0.72
+    z: 0.24
+  }
+}
+embedded_instances {
+  id: "player_leg_l"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: -0.24
+    y: 0.18
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.28
+    y: 0.42
+    z: 0.28
+  }
+}
+embedded_instances {
+  id: "player_leg_r"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0.24
+    y: 0.18
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.28
+    y: 0.42
+    z: 0.28
+  }
+}
+embedded_instances {
+  id: "coin_1"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_2"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_3"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_4"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_5"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_6"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_7"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_8"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_9"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_10"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_11"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_12"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_13"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_14"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_15"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_16"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_17"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_18"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_19"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_20"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_21"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_22"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_23"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_24"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_25"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_26"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_27"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_28"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_29"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_30"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_31"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_32"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_33"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_34"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_35"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_36"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_37"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_38"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_39"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_40"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_41"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_42"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_43"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_44"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_45"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_46"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_47"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_48"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_49"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_50"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_51"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_52"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_53"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_54"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_55"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_56"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_57"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_58"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_59"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_60"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_61"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_62"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_63"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "coin_64"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/sphere.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 0.62
+    y: 0.62
+    z: 0.16
+  }
+}
+embedded_instances {
+  id: "obstacle_1"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 1.55
+    y: 1
+    z: 0.55
+  }
+}
+embedded_instances {
+  id: "obstacle_2"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 1.55
+    y: 1
+    z: 0.55
+  }
+}
+embedded_instances {
+  id: "obstacle_3"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 1.55
+    y: 1
+    z: 0.55
+  }
+}
+embedded_instances {
+  id: "obstacle_4"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 1.55
+    y: 1
+    z: 0.55
+  }
+}
+embedded_instances {
+  id: "obstacle_5"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 1.55
+    y: 1
+    z: 0.55
+  }
+}
+embedded_instances {
+  id: "obstacle_6"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 1.55
+    y: 1
+    z: 0.55
+  }
+}
+embedded_instances {
+  id: "obstacle_7"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 1.55
+    y: 1
+    z: 0.55
+  }
+}
+embedded_instances {
+  id: "obstacle_8"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 1.55
+    y: 1
+    z: 0.55
+  }
+}
+embedded_instances {
+  id: "obstacle_9"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 1.55
+    y: 1
+    z: 0.55
+  }
+}
+embedded_instances {
+  id: "obstacle_10"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 1.55
+    y: 1
+    z: 0.55
+  }
+}
+embedded_instances {
+  id: "obstacle_11"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 1.55
+    y: 1
+    z: 0.55
+  }
+}
+embedded_instances {
+  id: "obstacle_12"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 1.55
+    y: 1
+    z: 0.55
+  }
+}
+embedded_instances {
+  id: "obstacle_13"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 1.55
+    y: 1
+    z: 0.55
+  }
+}
+embedded_instances {
+  id: "obstacle_14"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 1.55
+    y: 1
+    z: 0.55
+  }
+}
+embedded_instances {
+  id: "obstacle_15"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 1.55
+    y: 1
+    z: 0.55
+  }
+}
+embedded_instances {
+  id: "obstacle_16"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 1.55
+    y: 1
+    z: 0.55
+  }
+}
+embedded_instances {
+  id: "obstacle_17"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 1.55
+    y: 1
+    z: 0.55
+  }
+}
+embedded_instances {
+  id: "obstacle_18"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 1.55
+    y: 1
+    z: 0.55
+  }
+}
+embedded_instances {
+  id: "obstacle_19"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 1.55
+    y: 1
+    z: 0.55
+  }
+}
+embedded_instances {
+  id: "obstacle_20"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 1.55
+    y: 1
+    z: 0.55
+  }
+}
+embedded_instances {
+  id: "obstacle_21"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 1.55
+    y: 1
+    z: 0.55
+  }
+}
+embedded_instances {
+  id: "obstacle_22"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 1.55
+    y: 1
+    z: 0.55
+  }
+}
+embedded_instances {
+  id: "obstacle_23"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 1.55
+    y: 1
+    z: 0.55
+  }
+}
+embedded_instances {
+  id: "obstacle_24"
+  data: "components {\n  id: \"model\"\n  component: \"/assets/models/cube.model\"\n  position {\n    x: 0\n    y: 0\n    z: 0\n  }\n  rotation {\n    x: 0\n    y: 0\n    z: 0\n    w: 1\n  }\n}\n"
+  position {
+    x: 0
+    y: -60
+    z: 0
+  }
+  rotation {
+    x: 0
+    y: 0
+    z: 0
+    w: 1
+  }
+  scale3 {
+    x: 1.55
+    y: 1
+    z: 0.55
+  }
+}

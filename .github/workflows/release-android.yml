@@ -1,0 +1,84 @@
+name: Release Android AAB
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  DEFOLD_VERSION: "1.14.2"
+
+jobs:
+  release-aab:
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master' || startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Lua
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y lua5.4
+      - name: Verify generated collection is reproducible
+        run: |
+          python3 tools/generate_collection.py
+          git diff --exit-code -- main/main.collection
+      - name: Validate and test
+        run: |
+          python3 tools/validate_project.py
+          lua5.4 tests/run_tests.lua
+          for file in main/*.lua main/*.script gui/*.gui_script tests/*.lua; do
+            luac5.4 -p "$file"
+          done
+      - name: Set up Java 25
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "25"
+      - name: Download pinned Bob
+        run: |
+          curl --fail --location --retry 3 --output bob.jar "https://github.com/defold/defold/releases/download/${DEFOLD_VERSION}/bob.jar"
+          java --enable-native-access=ALL-UNNAMED -jar bob.jar --version
+      - name: Restore signing keystore
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          umask 077
+          test -n "$ANDROID_KEYSTORE_BASE64"
+          test -n "$ANDROID_KEYSTORE_PASSWORD"
+          test -n "$ANDROID_KEY_ALIAS"
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > release.keystore
+          printf '%s' "$ANDROID_KEYSTORE_PASSWORD" > release.keystore.pass.txt
+          chmod 600 release.keystore release.keystore.pass.txt
+      - name: Bundle signed Android AAB
+        env:
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          java --enable-native-access=ALL-UNNAMED -jar bob.jar \
+            --platform armv7-android \
+            --architectures armv7-android,arm64-android \
+            --variant release \
+            --bundle-format aab \
+            --bundle-output build/android-release \
+            --keystore release.keystore \
+            --keystore-pass release.keystore.pass.txt \
+            --keystore-alias "$ANDROID_KEY_ALIAS" \
+            resolve distclean build bundle
+          find build/android-release -type f -name "*.aab" -print
+          test -n "$(find build/android-release -type f -name '*.aab' -print -quit)"
+      - name: Upload AAB
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: CoinRunner3D-android-release-aab-${{ github.sha }}
+          path: build/android-release/**/*.aab
+          if-no-files-found: error
+          retention-days: 30
+      - name: Remove signing material
+        if: always()
+        run: rm -f release.keystore release.keystore.pass.txt

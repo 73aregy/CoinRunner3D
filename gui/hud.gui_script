@@ -1,0 +1,159 @@
+-- HUD display plus the real pause button.
+-- The controller acquires input focus for this component after its own, so
+-- a touch that starts on the pause button is consumed here and never reaches
+-- gameplay as a tap/swipe. Every other touch falls through to the controller.
+local touch_guard = require "main.touch_guard"
+local HASH_TOUCH = hash("touch")
+local HASH_TOUCH_MULTI = hash("touch_multi")
+local HASH_HUD_UPDATE = hash("hud_update")
+local HASH_TOGGLE_PAUSE = hash("toggle_pause")
+local HASH_CANCEL_TOUCH = hash("cancel_touch")
+local TMP_SCALE = vmath.vector3(1, 1, 1)
+
+local function set_center(self, visible, title, subtitle, info)
+    gui.set_enabled(self.center_panel, visible)
+    gui.set_enabled(self.center_title, visible)
+    gui.set_enabled(self.center_subtitle, visible)
+    gui.set_enabled(self.center_info, visible)
+    if visible then
+        gui.set_text(self.center_title, title or "")
+        gui.set_text(self.center_subtitle, subtitle or "")
+        gui.set_text(self.center_info, info or "")
+    end
+end
+
+local function set_pause_pressed(self, pressed)
+    local factor = pressed and 0.92 or 1.0
+    TMP_SCALE.x = factor
+    TMP_SCALE.y = factor
+    TMP_SCALE.z = 1
+    gui.set_scale(self.pause_button, TMP_SCALE)
+    TMP_SCALE.x = self.pause_text_scale.x * factor
+    TMP_SCALE.y = self.pause_text_scale.y * factor
+    gui.set_scale(self.pause_text, TMP_SCALE)
+end
+
+local function clear_pause_touch(self)
+    self.pause_touch = false
+    self.pause_touch_state = nil
+    set_pause_pressed(self, false)
+end
+
+local function set_pause_visible(self, state)
+    local visible = state == "playing" or state == "paused"
+    gui.set_enabled(self.pause_button, visible)
+    gui.set_enabled(self.pause_text, visible)
+    if not visible then
+        clear_pause_touch(self)
+    end
+end
+
+function init(self)
+    self.score_value = gui.get_node("score_value")
+    self.coins_value = gui.get_node("coins_value")
+    self.best_value = gui.get_node("best_value")
+    self.center_panel = gui.get_node("center_panel")
+    self.center_title = gui.get_node("center_title")
+    self.center_subtitle = gui.get_node("center_subtitle")
+    self.center_info = gui.get_node("center_info")
+    self.pause_button = gui.get_node("pause_button")
+    self.pause_text = gui.get_node("pause_text")
+    self.pause_text_scale = gui.get_scale(self.pause_text)
+    self.state = "ready"
+    self.pause_touch = false
+    self.pause_touch_state = nil
+    self.touch_state = touch_guard.new()
+
+    gui.set_text(self.score_value, "0")
+    gui.set_text(self.coins_value, "0")
+    gui.set_text(self.best_value, "BEST 0")
+    set_pause_visible(self, self.state)
+    set_center(self, true, "COIN RUNNER", "TAP TO START", "SWIPE TO MOVE, JUMP AND SLIDE")
+end
+
+function on_message(self, message_id, message)
+    if message_id == HASH_CANCEL_TOUCH then
+        clear_pause_touch(self)
+        self.touch_state = touch_guard.new()
+        return
+    end
+    if message_id ~= HASH_HUD_UPDATE then
+        return
+    end
+
+    local next_state = message.state or self.state
+    if next_state ~= self.state and self.pause_touch then
+        -- A state transition means any unfinished button touch is stale;
+        -- it must not consume the player's next gameplay touch.
+        clear_pause_touch(self)
+    end
+    self.state = next_state
+    gui.set_text(self.score_value, tostring(message.score or 0))
+    gui.set_text(self.coins_value, tostring(message.coins or 0))
+    gui.set_text(self.best_value, "BEST " .. tostring(message.best_score or 0))
+    set_pause_visible(self, self.state)
+
+    if self.state == "ready" then
+        set_center(self, true, "COIN RUNNER", "TAP TO START", "SWIPE TO MOVE, JUMP AND SLIDE")
+    elseif self.state == "playing" then
+        set_center(self, false)
+    elseif self.state == "paused" then
+        set_center(self, true, "PAUSED", "TAP TO RESUME", "II, P, ESC OR BACK ALSO RESUMES")
+    elseif self.state == "game_over" then
+        local subtitle = "SCORE " .. tostring(message.score or 0)
+            .. "   COINS " .. tostring(message.coins or 0)
+        set_center(self, true, "GAME OVER", subtitle, "TAP TO RETRY")
+    end
+end
+
+function on_input(self, action_id, action)
+    if action_id == HASH_TOUCH_MULTI then
+        local _, _, blocked = touch_guard.update(
+            self.touch_state, action and action.touch)
+        if blocked then
+            clear_pause_touch(self)
+        end
+        -- Let the controller see the same event and cancel its gesture too.
+        return false
+    end
+    if action_id ~= HASH_TOUCH then
+        return false
+    end
+    if not touch_guard.accept_single(self.touch_state, action) then
+        clear_pause_touch(self)
+        return false
+    end
+
+    if type(action.x) ~= "number" or type(action.y) ~= "number" then
+        if action.released then clear_pause_touch(self) end
+        return false
+    end
+
+    if action.pressed then
+        if self.pause_touch then
+            clear_pause_touch(self)
+        end
+        local active = self.state == "playing" or self.state == "paused"
+        if active and gui.pick_node(self.pause_button, action.x, action.y) then
+            self.pause_touch = true
+            self.pause_touch_state = self.state
+            set_pause_pressed(self, true)
+            return true
+        end
+        return false
+    end
+
+    if not self.pause_touch then
+        return false
+    end
+
+    if action.released then
+        local should_toggle = self.state == self.pause_touch_state
+            and gui.pick_node(self.pause_button, action.x, action.y)
+        clear_pause_touch(self)
+        if should_toggle then
+            msg.post("/controller#game_controller", HASH_TOGGLE_PAUSE)
+        end
+    end
+    return true
+end

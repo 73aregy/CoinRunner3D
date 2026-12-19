@@ -1,0 +1,893 @@
+script: "/gui/hud.gui_script"
+fonts {
+  name: "default"
+  font: "/builtins/fonts/system_font.font"
+}
+nodes {
+  position {
+    x: 360
+    y: 1226
+    z: 0
+    w: 1
+  }
+  rotation {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 1.0
+  }
+  scale {
+    x: 1.0
+    y: 1.0
+    z: 1
+    w: 1
+  }
+  size {
+    x: 720
+    y: 108
+    z: 0
+    w: 1
+  }
+  color {
+    x: 0.03
+    y: 0.06
+    z: 0.12
+    w: 0.62
+  }
+  type: TYPE_BOX
+  blend_mode: BLEND_MODE_ALPHA
+  texture: ""
+  id: "top_bar"
+  xanchor: XANCHOR_NONE
+  yanchor: YANCHOR_TOP
+  pivot: PIVOT_CENTER
+  adjust_mode: ADJUST_MODE_FIT
+  parent: ""
+  layer: ""
+  inherit_alpha: true
+  alpha: 0.62
+  outline {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 1.0
+  }
+  shadow {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
+  }
+  outline_alpha: 1.0
+  shadow_alpha: 0.0
+  line_break: false
+  text_leading: 1.0
+  text_tracking: 0.0
+  slice9 {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
+  }
+  font: ""
+  size_mode: SIZE_MODE_MANUAL
+  clipping_mode: CLIPPING_MODE_NONE
+  clipping_visible: true
+  clipping_inverted: false
+  enabled: true
+}
+nodes {
+  position {
+    x: 34
+    y: 1252
+    z: 0
+    w: 1
+  }
+  rotation {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 1.0
+  }
+  scale {
+    x: 1.15
+    y: 1.15
+    z: 1
+    w: 1
+  }
+  size {
+    x: 220
+    y: 40
+    z: 0
+    w: 1
+  }
+  color {
+    x: 0.75
+    y: 0.86
+    z: 1
+    w: 1
+  }
+  type: TYPE_TEXT
+  text: "SCORE"
+  blend_mode: BLEND_MODE_ALPHA
+  texture: ""
+  id: "score_label"
+  xanchor: XANCHOR_LEFT
+  yanchor: YANCHOR_TOP
+  pivot: PIVOT_W
+  adjust_mode: ADJUST_MODE_FIT
+  parent: ""
+  layer: ""
+  inherit_alpha: true
+  alpha: 1
+  outline {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 1.0
+  }
+  shadow {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
+  }
+  outline_alpha: 1.0
+  shadow_alpha: 0.0
+  line_break: false
+  text_leading: 1.0
+  text_tracking: 0.0
+  slice9 {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
+  }
+  font: "default"
+  size_mode: SIZE_MODE_AUTO
+  clipping_mode: CLIPPING_MODE_NONE
+  clipping_visible: true
+  clipping_inverted: false
+  enabled: true
+}
+nodes {
+  position {
+    x: 34
+    y: 1208
+    z: 0
+    w: 1
+  }
+  rotation {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 1.0
+  }
+  scale {
+    x: 2.0
+    y: 2.0
+    z: 1
+    w: 1
+  }
+  size {
+    x: 260
+    y: 56
+    z: 0
+    w: 1
+  }
+  color {
+    x: 1
+    y: 1
+    z: 1
+    w: 1
+  }
+  type: TYPE_TEXT
+  text: "0"
+  blend_mode: BLEND_MODE_ALPHA
+  texture: ""
+  id: "score_value"
+  xanchor: XANCHOR_LEFT
+  yanchor: YANCHOR_TOP
+  pivot: PIVOT_W
+  adjust_mode: ADJUST_MODE_FIT
+  parent: ""
+  layer: ""
+  inherit_alpha: true
+  alpha: 1
+  outline {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 1.0
+  }
+  shadow {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
+  }
+  outline_alpha: 1.0
+  shadow_alpha: 0.0
+  line_break: false
+  text_leading: 1.0
+  text_tracking: 0.0
+  slice9 {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
+  }
+  font: "default"
+  size_mode: SIZE_MODE_AUTO
+  clipping_mode: CLIPPING_MODE_NONE
+  clipping_visible: true
+  clipping_inverted: false
+  enabled: true
+}
+nodes {
+  position {
+    x: 360
+    y: 1252
+    z: 0
+    w: 1
+  }
+  rotation {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 1.0
+  }
+  scale {
+    x: 1.15
+    y: 1.15
+    z: 1
+    w: 1
+  }
+  size {
+    x: 220
+    y: 40
+    z: 0
+    w: 1
+  }
+  color {
+    x: 1
+    y: 0.84
+    z: 0.25
+    w: 1
+  }
+  type: TYPE_TEXT
+  text: "COINS"
+  blend_mode: BLEND_MODE_ALPHA
+  texture: ""
+  id: "coins_label"
+  xanchor: XANCHOR_NONE
+  yanchor: YANCHOR_TOP
+  pivot: PIVOT_CENTER
+  adjust_mode: ADJUST_MODE_FIT
+  parent: ""
+  layer: ""
+  inherit_alpha: true
+  alpha: 1
+  outline {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 1.0
+  }
+  shadow {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
+  }
+  outline_alpha: 1.0
+  shadow_alpha: 0.0
+  line_break: false
+  text_leading: 1.0
+  text_tracking: 0.0
+  slice9 {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
+  }
+  font: "default"
+  size_mode: SIZE_MODE_AUTO
+  clipping_mode: CLIPPING_MODE_NONE
+  clipping_visible: true
+  clipping_inverted: false
+  enabled: true
+}
+nodes {
+  position {
+    x: 360
+    y: 1208
+    z: 0
+    w: 1
+  }
+  rotation {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 1.0
+  }
+  scale {
+    x: 2.0
+    y: 2.0
+    z: 1
+    w: 1
+  }
+  size {
+    x: 220
+    y: 56
+    z: 0
+    w: 1
+  }
+  color {
+    x: 1
+    y: 0.84
+    z: 0.25
+    w: 1
+  }
+  type: TYPE_TEXT
+  text: "0"
+  blend_mode: BLEND_MODE_ALPHA
+  texture: ""
+  id: "coins_value"
+  xanchor: XANCHOR_NONE
+  yanchor: YANCHOR_TOP
+  pivot: PIVOT_CENTER
+  adjust_mode: ADJUST_MODE_FIT
+  parent: ""
+  layer: ""
+  inherit_alpha: true
+  alpha: 1
+  outline {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 1.0
+  }
+  shadow {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
+  }
+  outline_alpha: 1.0
+  shadow_alpha: 0.0
+  line_break: false
+  text_leading: 1.0
+  text_tracking: 0.0
+  slice9 {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
+  }
+  font: "default"
+  size_mode: SIZE_MODE_AUTO
+  clipping_mode: CLIPPING_MODE_NONE
+  clipping_visible: true
+  clipping_inverted: false
+  enabled: true
+}
+nodes {
+  position {
+    x: 34
+    y: 1148
+    z: 0
+    w: 1
+  }
+  rotation {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 1.0
+  }
+  scale {
+    x: 1.05
+    y: 1.05
+    z: 1
+    w: 1
+  }
+  size {
+    x: 280
+    y: 40
+    z: 0
+    w: 1
+  }
+  color {
+    x: 1
+    y: 1
+    z: 1
+    w: 0.88
+  }
+  type: TYPE_TEXT
+  text: "BEST 0"
+  blend_mode: BLEND_MODE_ALPHA
+  texture: ""
+  id: "best_value"
+  xanchor: XANCHOR_LEFT
+  yanchor: YANCHOR_TOP
+  pivot: PIVOT_W
+  adjust_mode: ADJUST_MODE_FIT
+  parent: ""
+  layer: ""
+  inherit_alpha: true
+  alpha: 0.88
+  outline {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 1.0
+  }
+  shadow {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
+  }
+  outline_alpha: 1.0
+  shadow_alpha: 0.0
+  line_break: false
+  text_leading: 1.0
+  text_tracking: 0.0
+  slice9 {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
+  }
+  font: "default"
+  size_mode: SIZE_MODE_AUTO
+  clipping_mode: CLIPPING_MODE_NONE
+  clipping_visible: true
+  clipping_inverted: false
+  enabled: true
+}
+nodes {
+  position {
+    x: 652
+    y: 1226
+    z: 0
+    w: 1
+  }
+  rotation {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 1.0
+  }
+  scale {
+    x: 1.0
+    y: 1.0
+    z: 1
+    w: 1
+  }
+  size {
+    x: 82
+    y: 82
+    z: 0
+    w: 1
+  }
+  color {
+    x: 0.03
+    y: 0.06
+    z: 0.12
+    w: 0.72
+  }
+  type: TYPE_BOX
+  blend_mode: BLEND_MODE_ALPHA
+  texture: ""
+  id: "pause_button"
+  xanchor: XANCHOR_RIGHT
+  yanchor: YANCHOR_TOP
+  pivot: PIVOT_CENTER
+  adjust_mode: ADJUST_MODE_FIT
+  parent: ""
+  layer: ""
+  inherit_alpha: true
+  alpha: 0.72
+  outline {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 1.0
+  }
+  shadow {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
+  }
+  outline_alpha: 1.0
+  shadow_alpha: 0.0
+  line_break: false
+  text_leading: 1.0
+  text_tracking: 0.0
+  slice9 {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
+  }
+  font: ""
+  size_mode: SIZE_MODE_MANUAL
+  clipping_mode: CLIPPING_MODE_NONE
+  clipping_visible: true
+  clipping_inverted: false
+  enabled: true
+}
+nodes {
+  position {
+    x: 652
+    y: 1226
+    z: 0
+    w: 1
+  }
+  rotation {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 1.0
+  }
+  scale {
+    x: 1.8
+    y: 1.8
+    z: 1
+    w: 1
+  }
+  size {
+    x: 82
+    y: 50
+    z: 0
+    w: 1
+  }
+  color {
+    x: 1
+    y: 1
+    z: 1
+    w: 1
+  }
+  type: TYPE_TEXT
+  text: "II"
+  blend_mode: BLEND_MODE_ALPHA
+  texture: ""
+  id: "pause_text"
+  xanchor: XANCHOR_RIGHT
+  yanchor: YANCHOR_TOP
+  pivot: PIVOT_CENTER
+  adjust_mode: ADJUST_MODE_FIT
+  parent: ""
+  layer: ""
+  inherit_alpha: true
+  alpha: 1
+  outline {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 1.0
+  }
+  shadow {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
+  }
+  outline_alpha: 1.0
+  shadow_alpha: 0.0
+  line_break: false
+  text_leading: 1.0
+  text_tracking: 0.0
+  slice9 {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
+  }
+  font: "default"
+  size_mode: SIZE_MODE_AUTO
+  clipping_mode: CLIPPING_MODE_NONE
+  clipping_visible: true
+  clipping_inverted: false
+  enabled: true
+}
+nodes {
+  position {
+    x: 360
+    y: 704
+    z: 0
+    w: 1
+  }
+  rotation {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 1.0
+  }
+  scale {
+    x: 1.0
+    y: 1.0
+    z: 1
+    w: 1
+  }
+  size {
+    x: 590
+    y: 380
+    z: 0
+    w: 1
+  }
+  color {
+    x: 0.03
+    y: 0.06
+    z: 0.12
+    w: 0.78
+  }
+  type: TYPE_BOX
+  blend_mode: BLEND_MODE_ALPHA
+  texture: ""
+  id: "center_panel"
+  xanchor: XANCHOR_NONE
+  yanchor: YANCHOR_NONE
+  pivot: PIVOT_CENTER
+  adjust_mode: ADJUST_MODE_FIT
+  parent: ""
+  layer: ""
+  inherit_alpha: true
+  alpha: 0.78
+  outline {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 1.0
+  }
+  shadow {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
+  }
+  outline_alpha: 1.0
+  shadow_alpha: 0.0
+  line_break: false
+  text_leading: 1.0
+  text_tracking: 0.0
+  slice9 {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
+  }
+  font: ""
+  size_mode: SIZE_MODE_MANUAL
+  clipping_mode: CLIPPING_MODE_NONE
+  clipping_visible: true
+  clipping_inverted: false
+  enabled: true
+}
+nodes {
+  position {
+    x: 360
+    y: 812
+    z: 0
+    w: 1
+  }
+  rotation {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 1.0
+  }
+  scale {
+    x: 2.7
+    y: 2.7
+    z: 1
+    w: 1
+  }
+  size {
+    x: 620
+    y: 90
+    z: 0
+    w: 1
+  }
+  color {
+    x: 1
+    y: 0.84
+    z: 0.25
+    w: 1
+  }
+  type: TYPE_TEXT
+  text: "COIN RUNNER"
+  blend_mode: BLEND_MODE_ALPHA
+  texture: ""
+  id: "center_title"
+  xanchor: XANCHOR_NONE
+  yanchor: YANCHOR_NONE
+  pivot: PIVOT_CENTER
+  adjust_mode: ADJUST_MODE_FIT
+  parent: ""
+  layer: ""
+  inherit_alpha: true
+  alpha: 1
+  outline {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 1.0
+  }
+  shadow {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
+  }
+  outline_alpha: 1.0
+  shadow_alpha: 0.0
+  line_break: false
+  text_leading: 1.0
+  text_tracking: 0.0
+  slice9 {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
+  }
+  font: "default"
+  size_mode: SIZE_MODE_AUTO
+  clipping_mode: CLIPPING_MODE_NONE
+  clipping_visible: true
+  clipping_inverted: false
+  enabled: true
+}
+nodes {
+  position {
+    x: 360
+    y: 706
+    z: 0
+    w: 1
+  }
+  rotation {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 1.0
+  }
+  scale {
+    x: 1.75
+    y: 1.75
+    z: 1
+    w: 1
+  }
+  size {
+    x: 620
+    y: 64
+    z: 0
+    w: 1
+  }
+  color {
+    x: 1
+    y: 1
+    z: 1
+    w: 1
+  }
+  type: TYPE_TEXT
+  text: "TAP TO START"
+  blend_mode: BLEND_MODE_ALPHA
+  texture: ""
+  id: "center_subtitle"
+  xanchor: XANCHOR_NONE
+  yanchor: YANCHOR_NONE
+  pivot: PIVOT_CENTER
+  adjust_mode: ADJUST_MODE_FIT
+  parent: ""
+  layer: ""
+  inherit_alpha: true
+  alpha: 1
+  outline {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 1.0
+  }
+  shadow {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
+  }
+  outline_alpha: 1.0
+  shadow_alpha: 0.0
+  line_break: false
+  text_leading: 1.0
+  text_tracking: 0.0
+  slice9 {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
+  }
+  font: "default"
+  size_mode: SIZE_MODE_AUTO
+  clipping_mode: CLIPPING_MODE_NONE
+  clipping_visible: true
+  clipping_inverted: false
+  enabled: true
+}
+nodes {
+  position {
+    x: 360
+    y: 618
+    z: 0
+    w: 1
+  }
+  rotation {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 1.0
+  }
+  scale {
+    x: 1.05
+    y: 1.05
+    z: 1
+    w: 1
+  }
+  size {
+    x: 620
+    y: 48
+    z: 0
+    w: 1
+  }
+  color {
+    x: 0.82
+    y: 0.9
+    z: 1
+    w: 1
+  }
+  type: TYPE_TEXT
+  text: "SWIPE TO MOVE, JUMP AND SLIDE"
+  blend_mode: BLEND_MODE_ALPHA
+  texture: ""
+  id: "center_info"
+  xanchor: XANCHOR_NONE
+  yanchor: YANCHOR_NONE
+  pivot: PIVOT_CENTER
+  adjust_mode: ADJUST_MODE_FIT
+  parent: ""
+  layer: ""
+  inherit_alpha: true
+  alpha: 1
+  outline {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 1.0
+  }
+  shadow {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
+  }
+  outline_alpha: 1.0
+  shadow_alpha: 0.0
+  line_break: false
+  text_leading: 1.0
+  text_tracking: 0.0
+  slice9 {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 0.0
+  }
+  font: "default"
+  size_mode: SIZE_MODE_AUTO
+  clipping_mode: CLIPPING_MODE_NONE
+  clipping_visible: true
+  clipping_inverted: false
+  enabled: true
+}
+material: "/builtins/materials/gui.material"
+adjust_reference: ADJUST_REFERENCE_PARENT
+max_nodes: 32

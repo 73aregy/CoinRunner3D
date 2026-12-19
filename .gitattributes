@@ -1,0 +1,23 @@
+* text=auto
+*.lua text eol=lf
+*.script text eol=lf
+*.gui_script text eol=lf
+*.collection text eol=lf
+*.gui text eol=lf
+*.model text eol=lf
+*.sound text eol=lf
+*.camera text eol=lf
+*.input_binding text eol=lf
+*.project text eol=lf
+*.gltf text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+*.json text eol=lf
+*.storyboard text eol=lf
+*.png binary
+*.ico binary
+*.wav binary
+*.keystore binary

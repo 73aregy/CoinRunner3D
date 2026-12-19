@@ -1,0 +1,36 @@
+# Defold build output
+/build/
+.internal/
+bob.jar
+*.apk
+*.aab
+*.ipa
+*.dmg
+*.app/
+*.exe
+
+# Signing material and local credentials: never commit
+*.pem
+*.key
+*.p8
+*.mobileprovision
+*.provisionprofile
+*.pass.txt
+*.password
+*.secret
+.env
+.env.*
+!.env.example
+*.keystore
+*.keystore.base64
+*.jks
+*.p12
+
+# Local/editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*~
+*_1.*
+__pycache__/
+*.pyc
