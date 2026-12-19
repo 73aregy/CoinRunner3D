@@ -1,4 +1,4 @@
-scene: "/assets/meshes/quad.gltf"
+mesh: "/assets/meshes/quad.gltf"
 materials {
   name: "default"
   material: "/builtins/materials/model.material"

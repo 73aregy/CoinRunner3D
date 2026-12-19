@@ -416,7 +416,7 @@ def main():
         except (KeyError, IndexError, TypeError, ValueError, struct.error) as exc:
             check(False, f"{name}.gltf structure is invalid: {exc}")
         model_text = read(f"assets/models/{name}.model") or ""
-        check(f'scene: "/assets/meshes/{name}.gltf"' in model_text,
+        check(f'mesh: "/assets/meshes/{name}.gltf"' in model_text,
               f"{name}.model must reference its glTF scene")
         check('name: "default"' in model_text,
               f"{name}.model material binding must be default")

@@ -1,4 +1,4 @@
-scene: "/assets/meshes/sphere.gltf"
+mesh: "/assets/meshes/sphere.gltf"
 materials {
   name: "default"
   material: "/builtins/materials/model.material"
